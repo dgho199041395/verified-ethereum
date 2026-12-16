@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM foldHigh/foldPairsA exact: high/low binding commutes iff size % 4 <= 1 or size <= 3 (formal)",
+  "claim": "FoldCommuteExact.result proves the exact size frontier for commuting the two pinned coordinate folds of leanVM (leanVM b813e679): LeanVM.Prover.foldHigh (Statement.Prover.Table), which binds a table's highest coordinate at challenge c in the table sumcheck, and LeanVM.Prover.foldPairsA (Statement.Prover.Mle), which binds the lowest coordinate at challenge r in the array multilinear fold. Parts: (1) for every table a and both challenges c, r with no hypothesis on them, foldPairsA r (foldHigh c a) = foldHigh c (foldPairsA r a) whenever a.size % 4 <= 1 or a.size <= 3, in particular on every dyadic table and on size 2^n + 1, so the order in which the highest and lowest coordinates are bound is immaterial there; (2) the frontier is sharp at every remaining size: for every m with 2 <= m % 4 and 6 <= m some table of size m (a single 1 at index m / 2 + 1) has foldPairsA 1 (foldHigh 1 a) != foldHigh 1 (foldPairsA 1 a), entry 0 being 1 against 0, so even size alone never suffices and no larger size class commutes.",
+  "novelty": "No commutation law between foldHigh and foldPairsA exists on this track: keyword sweep over all 3010 PR titles (668 open + 673 merged + 1669 closed, base=research, re-pulled 2026-12-16) gives foldHigh+foldPairsA 0 titles and foldHigh commut 0; the credited ledger (668 submission slugs on research, re-pulled 2026-12-16) has only leanvm-foldhigh-exact-fiber and the foldPairs spec/size slugs, no commutation slug; GitHub issue search foldHigh foldPairsA returns 1 hit (closed #2188, foldHigh taxonomy) and foldHigh commut 0; the bundled bricks index contains no foldHigh brick and foldPairsA only as a foldRoundsA component. Closest neighbours are distinct mechanisms: merged #922 (foldHigh exact fiber, threshold halves, free coordinates: one fold), open #3013 (mleA after a high fold equals the verifier evaluation on a ragged frontier: evaluation, not the two fold orders), closed #2188 (foldHigh halves, c=0/c=1 halves, odd tail, two high folds quarter), merged #807 (prover array MLE equals verifier list MLE: eqTable/foldPairsA/mleA/mleK, no foldHigh), open #2189 (foldPairsA/mleA homogeneity and mulLine composition). None binds the highest and lowest coordinates in both orders, states the size % 4 frontier, or proves it sharp. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/922",
+      "relationship": "Merged PR: foldHigh exact fiber, threshold halves and free coordinates. One high fold only, no foldPairsA order comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3013",
+      "relationship": "Open PR: mleA after a high fold equals verifier evaluation iff L <= 2^(n+1) + 1. Evaluation bridge, not foldHigh/foldPairsA commutation or its size frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2188",
+      "relationship": "Closed PR: foldHigh taxonomy, halves, c=0/c=1 halves, odd tail invisible, two high folds quarter. No low fold."
+    }
+  ],
+  "research_direction": "leanVM table sumcheck and array MLE: highest/lowest coordinate binding order independence and its exact size frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Table.lean",
+        "title": "Statement.Prover.Table (pinned Policy v7 stack)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines LeanVM.Prover.foldHigh, the table sumcheck's highest-coordinate fold, one side of the commutation proved here.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 libraries (LeanVM@b813e679)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Mle.lean",
+        "title": "Statement.Prover.Mle (pinned Policy v7 stack)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines LeanVM.Prover.foldPairsA, the array multilinear lowest-coordinate fold, the other side of the commutation proved here.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 libraries (LeanVM@b813e679)."
+      }
+    ],
+    "discovery_basis": "Searched all 3010 PR titles (668 open + 673 merged + 1669 closed, base=research, pulled in full 2026-12-16), the 668 credited submission slugs on research, GitHub issue search for foldHigh foldPairsA (1 hit, #2188) and foldHigh commut (0 hits), and the bundled bricks index (no foldHigh; foldPairsA only inside foldRoundsA). Neighbours #922/#3013/#2188/#807/#2189 state single-fold fiber, evaluation bridge, taxonomy, or MLE equality only. No global priority claim over classical multilinear-extension literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-foldhigh-foldpairsa-commute-size-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-foldhigh-foldpairsa-commute-size-frontier-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof, and prior-art search against the track ledger (668 credited slugs, 3010 PR titles) were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "Commutation is classified for all tables and challenges by size alone; the sharpness witness is at challenges 1, 1 for every size m with 2 <= m % 4 and 6 <= m. The table sumcheck round polynomial, weights and verifier walk are not modeled; only foldHigh and foldPairsA themselves are classified."
+}
