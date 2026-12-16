@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM foldStride exact: binding two GKR coordinates commutes, four-term corner formula (formal)",
+  "claim": "FoldStrideCommute.result proves the exact two-coordinate binding law of the pinned upstream declaration LeanVM.Prover.foldStride (Statement.Prover.Gkr, leanVM b813e679), which binds the coordinate just above the h child bits of a GKR layer at challenge r. Parts: (1) size halves exactly; (2) binding two distinct coordinates commutes with the index shift made explicit: for t.size=2^n and h+d+2<=n, foldStride (h+d) s (foldStride h r t) = foldStride h r (foldStride (h+d+1) s t), with no hypothesis on the challenges r,s; (4) every entry of the double fold is the exact four-term corner combination (1+s)(1+r), (1+s)r, s(1+r), sr at corners a, a+2^h, a+2^(h+d+1), a+2^h+2^(h+d+1), where a inserts zero bits at the two bound coordinates. So the order in which a GKR step binds two coordinates is immaterial.",
+  "novelty": "No two-coordinate commutation law for foldStride exists on this track: keyword sweep over all 2926 PR titles (645 open + 671 merged + 1610 closed, base=research, re-pulled 2026-12-16) gives foldstride 4 titles and foldstride+commut 0; the credited ledger (666 submission slugs on research, re-pulled 2026-12-16) has no foldstride slug; GitHub issue search for foldStride returns 6 hits, none stating commutation or the four-term corner formula. Closest neighbours are distinct mechanisms: open #2181 (mulPairsA/treeLayers sizes and entries, foldStride and gkrFold projections: one fold at a time), open #1998 (foldStride halves and binds (1+r)lo+r hi, lineProd/gkrRound coefficient counts: single-fold entry, no second coordinate), closed #1220 (foldStride fiber, linearity and endpoints), closed #2640 (foldStride endpoints 0/1). None binds two coordinates, states the h+d versus h+d+1 index shift, or gives the four-corner coefficients. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/2181",
+      "relationship": "Open PR: GKR tree and fold exact (mulPairsA, treeLayers, foldStride and gkrFold projections). Single-fold projections, not two-coordinate commutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1998",
+      "relationship": "Open PR: foldStride halves and binds (1+r)lo+r hi; lineProd/gkrRound coefficient counts. One coordinate at a time, no commutation or corner formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1220",
+      "relationship": "Closed PR: foldStride fiber, linearity and endpoints. No second bound coordinate."
+    }
+  ],
+  "research_direction": "leanVM batched GKR prover: exact coordinate-binding algebra of foldStride, order independence of binding two coordinates in a step.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Gkr.lean",
+        "title": "Statement.Prover.Gkr (pinned Policy v7 stack)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines LeanVM.Prover.foldStride and gkrFold, whose two-coordinate binding commutation is proved here.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 libraries (LeanVM@b813e679)."
+      }
+    ],
+    "discovery_basis": "Searched all 2926 PR titles (645 open + 671 merged + 1610 closed, base=research, pulled in full 2026-12-16), the 666 credited submission slugs on research, and GitHub issue search for foldStride (6 hits) and foldStride commut (0 hits). Neighbours #2181/#1998/#1220/#2640 state single-fold size/entry/fiber/endpoints only. No global priority claim over classical multilinear-extension literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-foldstride-two-coordinate-commute-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-foldstride-two-coordinate-commute-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof, and prior-art search against the track ledger (666 credited slugs, 2926 PR titles) were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "Two-coordinate binding on power-of-two layers with both coordinates present (t.size=2^n, h+d+2<=n), the deployed GKR layer shape. The round polynomial gkrRound, the eq-weighted batching and the verifier walk are not modeled; only foldStride itself is classified."
+}
